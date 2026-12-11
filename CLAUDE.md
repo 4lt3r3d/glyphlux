@@ -10,8 +10,8 @@ Full history, feature list, roadmap and reference links are in the main doc, imp
 
 ## Where things stand (2026-11-12)
 
-- Current build: **build 7** = `glyphlux.html`. The header mark inside the file still says "build 0.3" (cosmetic, leave it unless asked).
-- Last thing built: build 7, world size — a fit-mode **world** slider (1–4× the view, clamped 64–4096 px/axis) plus a fixed **4096×4096** preset. Four edits in `glyphlux.html` (SIZES, DEF `world:1`, the `resize()` fit branch, one sidebar slider).
+- Current build: **build 7** = `index.html` (renamed from `glyphlux.html` on 2026-12-11 so GitHub Pages serves it at https://4lt3r3d.github.io/glyphlux/). The header mark inside the file still says "build 0.3" (cosmetic, leave it unless asked).
+- Last thing built: build 7, world size — a fit-mode **world** slider (1–4× the view, clamped 64–4096 px/axis) plus a fixed **4096×4096** preset. Four edits in the build file (SIZES, DEF `world:1`, the `resize()` fit branch, one sidebar slider).
 - Before that: build 6, the 20 text fx (decrypt, scatter, laseretch, burn …) plus the pan-after-zoom fix.
 - Since then, research only, no code:
   - the asciiarena API dig;
@@ -34,7 +34,8 @@ Full history, feature list, roadmap and reference links are in the main doc, imp
 
 ## Files
 
-- `glyphlux.html` is the current build. A new build **overwrites it**. Never create `glyphlux_7.html`-style copies; old builds live in Git history.
+- `index.html` is the current build (it was `glyphlux.html` until 2026-12-11). A new build **overwrites it**. Never create `glyphlux_7.html`-style copies or a separate `glyphlux.html`; old builds live in Git history.
+- Live at https://4lt3r3d.github.io/glyphlux/ (GitHub Pages, branch main).
 - `GLYPHLUX-main.md` is the living project doc. Update it at the end of any session where something was decided, built or dropped.
 - `logo-style-findings.md` and `logo_style_stats.json` hold the Amiga logo style stats. They contain statistics only, no artwork.
 - `exports\` holds exports. It is git-ignored.

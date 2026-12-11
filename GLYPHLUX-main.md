@@ -1,7 +1,7 @@
 # GLYPHLUX — main doc
 
 Living overview of the project. Every chat in this project should read this first, and update it whenever something gets decided, built or dropped.
-Last updated: 2026-11-12
+Last updated: 2026-12-11
 
 ---
 
@@ -22,9 +22,9 @@ The logo look GLYPHLUX is aiming for is **Amiga scene ASCII lettering**, the sty
 
 ---
 
-## 2. Current build — C:\Tools\glyphlux\glyphlux.html
+## 2. Current build — C:\Tools\glyphlux\index.html
 
-The current build is always `glyphlux.html` (see section 5, "Files & versions"). At setup (2026-11-12) it was build 6.1; build 7 (2026-11-12) added world size. The header mark inside the file still says "build 0.3".
+The current build is always `index.html` (renamed from `glyphlux.html` on 2026-12-11; see section 5, "Files & versions"). At setup (2026-11-12) it was build 6.1; build 7 (2026-11-12) added world size. The header mark inside the file still says "build 0.3".
 
 Built and tested:
 - **Render:** block / dither (Bayer 8x8) / ascii modes; char ramps incl. dense, shades, braille, blocks, boxdraw, cp437, custom. Pixel gap, contrast, density, invert. Canvas sizes incl. custom up to 4096, a 4096×4096 preset, and (build 7) a **world** slider that scales the fit-mode render world 1–4× the viewport (clamped 64–4096 px/axis).
@@ -72,7 +72,12 @@ Known issues:
 - ③ separate blend controls for embed vs overlay text modes
 - ⑦ atlas perf fix: tinted glyph cache so source-colour / custom-colour ascii doesn't fall back to per-cell fillText
 
-### World size + zoom floor (decided 2026-11-12, next build)
+### World size + zoom floor — DONE (build 7, 2026-11-12)
+- Shipped as a continuous **world** slider (1–4×) instead of fit/2×/4×/8× steps, plus a fixed 4096×4096 preset; world dims clamp to 64–4096 px/axis.
+- Zoom floor left at 10% (user's call): a 4096 px world still fits on any normal window, so the planned min-zoom clamp wasn't needed.
+- Perf: fps drops with size (240 → ~65 at 4× → ~45 at 4096²). The ⑦ tinted glyph cache is still open if big ascii feels slow.
+
+Original plan, for reference:
 - Problem: with canvas size **fit**, the canvas equals the window, so zooming out (e.g. 0.17) shows a small canvas surrounded by black. User wants the field to fill the screen when zoomed out, much larger than now.
 - Decision: a fixed, larger world rather than an endless field.
   - Add a world-size setting: fit / 2× / 4× / 8× the view.
@@ -87,7 +92,7 @@ Known issues:
 ### Export save location (added 2026-11-12)
 - Exports should open a Save window instead of downloading straight to B:\Downloads.
 - First export: user picks `C:\Tools\glyphlux\exports` once. After that the Save window opens in the last folder chosen for a GLYPHLUX export (exports\ by default; if they save elsewhere once, it opens there next time). Never forces exports\.
-- Should remember its folder separately from other Thorium downloads (use the browser's save-file picker with a fixed id), with a plain download as fallback if the picker isn't available.
+- Should remember its folder separately from the browser's other downloads (use the browser's save-file picker with a fixed id), with a plain download as fallback if the picker isn't available.
 
 ### Ideas from Dither Boy (gaps worth considering)
 Dither Boy is closed-source (£49), so these come from its public feature list, not its code.
@@ -116,8 +121,10 @@ Dither Boy is closed-source (£49), so these come from its public feature list, 
 - **Build chats:** one feature (or one tightly scoped pair) per chat. Paste or attach the latest HTML, state the one change, and say "do not touch anything else".
 - **The builder must:** study the file first, extend it faithfully (no rebuilds), keep it one self-contained HTML file, test it, and report exactly what changed and where, including any existing lines it had to touch.
 - **Files & versions (set up 2026-11-12):**
-  - Everything lives in `C:\Tools\glyphlux`. It's a Git repo (to be pushed to GitHub).
-  - The current build is always `glyphlux.html`. A new build **overwrites** it; never save `glyphlux_7.html`-style copies.
+  - Everything lives in `C:\Tools\glyphlux`. It's a Git repo pushed to [github.com/4lt3r3d/glyphlux](https://github.com/4lt3r3d/glyphlux) (public, branch main).
+  - **Live on GitHub Pages:** https://4lt3r3d.github.io/glyphlux/ (same pattern as the user's other projects: the build file is `index.html`). Open item: put that URL in the repo's About → Website field.
+  - **Browser:** GLYPHLUX targets whatever the user's current default browser is (Chromium-based so far: Thorium, then Helium). Don't write browser-specific notes into this doc.
+  - The current build is always `index.html`. A new build **overwrites** it; never save `glyphlux_7.html`-style copies or a separate `glyphlux.html`.
   - After each new build: the user commits and pushes manually. Claude never runs commit or push; it gives a copy-paste terminal block (`git add -A`, `git commit -m "build 7: font upload"`, `git push`). Older builds live in the Git history for rollback, not as loose files. Only committed versions are kept.
   - Exports (players, wallpapers, GIFs, scenes) go in `C:\Tools\glyphlux\exports\` by default, unless the user picks another place. `exports\` is kept out of Git.
   - `exports\glyphlux-player-daughters-longroad.html` is a saved settings snapshot the user revisits. Keep it as is; it's not a build.
